@@ -50,6 +50,11 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 .top nav { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .top nav a { border: 1px solid var(--rule); border-radius: 24px; padding: 7px 14px; text-decoration: none; color: var(--muted); background: var(--card); font-size: .9rem; }
 .top nav a:hover { border-color: var(--accent); color: var(--accent); }
+.prefs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.languages { display: flex; gap: 2px; border: 1px solid var(--rule); border-radius: 24px; padding: 3px; background: var(--card); }
+.languages button { border: 0; background: transparent; padding: 6px 10px; border-radius: 20px; font-size: 12px; color: var(--ink); cursor: pointer; font-family: inherit; }
+.languages button:hover { color: var(--accent); }
+.languages button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .theme { border: 1px solid var(--rule); background: var(--card); color: var(--ink); border-radius: 24px; padding: 7px 14px; font-size: .82rem; cursor: pointer; font-family: inherit; }
 .theme:hover { border-color: var(--accent); color: var(--accent); }
 

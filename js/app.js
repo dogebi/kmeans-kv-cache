@@ -35,6 +35,16 @@ const el = {
 };
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── 다국어 ─────────────────────────────────────────────────────────── */
+const I18N = window.KV_I18N || {};
+let lang = document.documentElement.dataset.lang || 'ko';
+function t(key, vars) {
+  const dict = I18N[lang] || I18N.ko || {};
+  let out = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : ((I18N.ko || {})[key] || '');
+  if (vars) for (const name of Object.keys(vars)) out = out.replace('{' + name + '}', vars[name]);
+  return out;
+}
 const ctx = el.plot.getContext('2d');
 const state = { k: 4, step: 0, playing: false, iter: 0, timer: null, raf: null };
 let centers = [];
@@ -206,7 +216,8 @@ function renderVectors() {
 
 function renderCache() {
   if (state.step < 4) {
-    el.cache.innerHTML = '<span class="count">아직 비어 있음</span>';
+    el.cache.innerHTML = '<span class="count"></span>';
+    el.cache.firstChild.textContent = t('cache.empty');
     return;
   }
   const slots = TOKENS.map((_, i) => {
@@ -217,7 +228,9 @@ function renderCache() {
   });
   const count = document.createElement('span');
   count.className = 'count';
-  count.textContent = state.step >= 5 ? `${TOKENS.length} → ${kept.size}` : `${centers.length}개 중심`;
+  count.textContent = state.step >= 5
+    ? `${TOKENS.length} → ${kept.size}`
+    : t('cache.centers', { n: centers.length });
   el.cache.replaceChildren(...slots, count);
 }
 
@@ -231,6 +244,16 @@ function renderLogits() {
     if (state.step >= 6 && i === win) b.classList.add('win');
     return b;
   }));
+}
+
+function updateNote() {
+  if (state.step >= 5) {
+    el.note.textContent = t('stage.done', { k: state.k, n: kept.size });
+  } else if (state.step > 0) {
+    el.note.textContent = t('stage.noteStep', { n: state.step, label: t('steps.label' + state.step) });
+  } else {
+    el.note.textContent = t('stage.note');
+  }
 }
 
 function highlight(step) {
@@ -252,7 +275,7 @@ function reset(k = state.k) {
   el.kval.textContent = String(k);
   el.k.value = String(k);
   el.play.setAttribute('aria-pressed', 'false');
-  el.play.textContent = '재생';
+  el.play.textContent = t('stage.play');
   clearInterval(state.timer);
   render();
 }
@@ -270,7 +293,7 @@ function advance() {
   if (state.step >= 6) {
     state.playing = false;
     el.play.setAttribute('aria-pressed', 'false');
-    el.play.textContent = '다시 재생';
+    el.play.textContent = t('stage.again');
     clearInterval(state.timer);
     return;
   }
@@ -285,25 +308,21 @@ function advance() {
     kept = nearestToCenters();
   }
   render();
-  if (state.step >= 5) {
-    el.note.textContent = `클러스터 ${state.k}개로 묶고, 중심에 가장 가까운 토큰 ${kept.size}개만 캐시에 남겼습니다.`;
-  } else {
-    el.note.textContent = `${state.step}단계 · ${['토큰으로 쪼개기', '토큰별 벡터', '2차원 투영', '클러스터링', '대표만 남기기', '다음 토큰 고르기'][state.step - 1] || ''}`;
-  }
+  updateNote();
 }
 
 function play() {
   if (state.playing) {
     state.playing = false;
     el.play.setAttribute('aria-pressed', 'false');
-    el.play.textContent = '재생';
+    el.play.textContent = t('stage.play');
     clearInterval(state.timer);
     return;
   }
   if (state.step >= 6) reset(state.k);
   state.playing = true;
   el.play.setAttribute('aria-pressed', 'true');
-  el.play.textContent = '일시정지';
+  el.play.textContent = t('stage.pause');
   const tick = reduced ? 900 : 1150;
   state.timer = setInterval(advance, tick);
   advance();
@@ -356,11 +375,16 @@ render();
 /* ── 테마 · 읽기 진행 ───────────────────────────────────────────────── */
 const themeBtn = document.getElementById('themeToggle');
 const savedTheme = document.documentElement.dataset.theme || 'light';
-themeBtn.textContent = savedTheme === 'dark' ? '라이트' : '다크';
+function updateThemeLabel() {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  themeBtn.textContent = t(isDark ? 'ui.toLight' : 'ui.toDark');
+  themeBtn.setAttribute('aria-label', t('ui.theme'));
+}
+updateThemeLabel();
 themeBtn.addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
-  themeBtn.textContent = next === 'dark' ? '라이트' : '다크';
+  updateThemeLabel();
   try { localStorage.setItem('kv-kmeans-theme', next); } catch {}
   draw();
 });
@@ -372,3 +396,44 @@ const onScroll = () => {
 };
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+
+
+/* ── 언어 전환 ──────────────────────────────────────────────────────── */
+const HTML_LANG = { ko: 'ko', cn: 'zh-CN', jp: 'ja', en: 'en' };
+
+function applyLang(next) {
+  lang = Object.prototype.hasOwnProperty.call(I18N, next) ? next : 'ko';
+  document.documentElement.lang = HTML_LANG[lang];
+  document.documentElement.dataset.lang = lang;
+
+  const dict = I18N[lang] || {};
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (Object.prototype.hasOwnProperty.call(dict, key)) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-html');
+    if (Object.prototype.hasOwnProperty.call(dict, key)) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+    el.getAttribute('data-i18n-attr').split(',').forEach((pair) => {
+      const [attr, key] = pair.split(':').map((v) => v.trim());
+      const value = t(key);
+      if (attr && value) el.setAttribute(attr, value);
+    });
+  });
+  document.querySelectorAll('.languages button').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  });
+
+  updateThemeLabel();
+  render();
+  updateNote();
+  try { localStorage.setItem('kv-kmeans-lang', lang); } catch {}
+}
+
+document.querySelectorAll('.languages button').forEach((b) => {
+  b.addEventListener('click', () => applyLang(b.dataset.lang));
+});
+
+applyLang(lang);

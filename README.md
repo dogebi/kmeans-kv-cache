@@ -13,6 +13,16 @@ X 게시물 한 편(0.3초, 1210×1210, 코드 렌더 애니메이션)을 **rea-
 
 원본 영상 파일과 프레임은 재배포하지 않았습니다. 링크와 측정값만 남겼습니다.
 
+## 언어
+
+`local-ai-hardware-guide`와 같은 방식으로 4개 언어를 지원합니다: **KO / CN / JP / EN** (헤더 오른쪽 토글).
+
+- `js/i18n.js`에 사전이 있고, 마크업은 `data-i18n` / `data-i18n-html` / `data-i18n-attr` 키로 연결됩니다.
+- 선택은 `localStorage('kv-kmeans-lang')`에 저장되고 `<html lang>`이 `ko / zh-CN / ja / en`으로 바뀝니다.
+- 사전에 키가 없으면 한국어로 폴백하고, 일부러 빈 값(중국어 제목의 어미 등)은 그대로 비웁니다.
+- `<title>`·meta description·이미지 aria-label·버튼 라벨·동적 문구(단계 안내, 캐시 개수)까지 함께 번역됩니다.
+- 테스트가 4개 언어의 키 누락과 전환 후 잔여 텍스트를 검사합니다.
+
 ## 스타일
 
 시각 언어는 [로컬 AI 하드웨어 가이드](https://dogebi.github.io/local-ai-hardware-guide/)에서 가져왔습니다.

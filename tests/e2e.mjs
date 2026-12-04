@@ -76,6 +76,45 @@ ok('mobile no overflow', ovm <= 1, `overflow=${ovm}`);
 ok('mobile canvas visible', await m.locator('#plot').isVisible());
 await m.screenshot({ path: 'tests/shot-mobile.png', fullPage: false });
 
+// 다국어: 모든 키가 채워지는지 + 전환·저장 확인
+const missing = await page.evaluate(() => {
+  const els = [...document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-attr]')];
+  return els.filter((el) => {
+    const k = el.getAttribute('data-i18n') || el.getAttribute('data-i18n-html') ||
+      (el.getAttribute('data-i18n-attr') || '').split(':').pop();
+    const d = window.KV_I18N[document.documentElement.dataset.lang] || {};
+    return !Object.prototype.hasOwnProperty.call(d, k);
+  }).length;
+});
+ok('i18n keys complete (ko)', missing === 0, `missing=${missing}`);
+
+await page.click('.languages button[data-lang="en"]');
+await page.waitForTimeout(250);
+ok('switch to EN', (await page.locator('h1').innerText()).includes('KV cache'));
+ok('html lang en', (await page.getAttribute('html', 'lang')) === 'en');
+ok('title translated', (await page.title()).includes('KMeans'));
+ok('nav labels EN', (await page.locator('nav a').first().innerText()) === 'Demo');
+ok('EN no missing keys', await page.evaluate(() => {
+  const d = window.KV_I18N.en;
+  return [...document.querySelectorAll('[data-i18n]')].every((el) => Object.prototype.hasOwnProperty.call(d, el.getAttribute('data-i18n')));
+}));
+
+await page.reload({ waitUntil: 'load', timeout: 60000 });
+ok('language persists', (await page.getAttribute('html', 'lang')) === 'en');
+ok('pressed state restored', await page.getAttribute('.languages button[data-lang="en"]', 'aria-pressed') === 'true');
+
+for (const code of ['cn', 'jp']) {
+  await page.click(`.languages button[data-lang="${code}"]`);
+  await page.waitForTimeout(200);
+  const lang = await page.getAttribute('html', 'lang');
+  ok(`switch to ${code}`, code === 'cn' ? lang === 'zh-CN' : lang === 'ja', lang);
+  const h1 = await page.locator('h1').innerText();
+  ok(`${code} h1 has no leftover EN`, !h1.includes('with KMeans') && !h1.includes('Shrinking'), h1.slice(0, 40));
+}
+
+await page.click('.languages button[data-lang="ko"]');
+await page.waitForTimeout(200);
+
 ok('no console errors', errors.length === 0, errors.slice(0, 2).join(' | '));
 await browser.close();
 
