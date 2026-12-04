@@ -9,7 +9,14 @@ const POINTS = [
   [0.21, 0.72], [0.31, 0.80], [0.15, 0.86],
   [0.70, 0.69], [0.81, 0.78], [0.63, 0.87],
 ];
-const CLUSTER_INK = ['#3d4245', '#6a7c8c', '#8aa0b8', '#afbcc9', '#7b8ea1', '#55606b'];
+function themeColors() {
+  const cs = getComputedStyle(document.documentElement);
+  const v = (n) => cs.getPropertyValue(n).trim();
+  return { paper: v('--paper'), card: v('--card'), ink: v('--ink'), muted: v('--muted'), rule: v('--rule'), accent: v('--accent') };
+}
+function clusterInk(c) {
+  return [c.accent, c.ink, c.muted, c.accent + 'cc', c.ink + 'aa', c.muted + 'bb'];
+}
 
 const el = {
   tokens: document.getElementById('tokens'),
@@ -88,12 +95,14 @@ function toPx([x, y]) {
 function draw(fade = 1) {
   const w = el.plot.width;
   const h = el.plot.height;
+  const c = themeColors();
+  const CLUSTER_INK = clusterInk(c);
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = '#fbfcfe';
+  ctx.fillStyle = c.card;
   ctx.fillRect(0, 0, w, h);
 
   // 옅은 격자
-  ctx.strokeStyle = '#e9eef6';
+  ctx.strokeStyle = c.rule;
   ctx.lineWidth = 1;
   for (let i = 1; i < 6; i++) {
     const x = PAD + (i * (w - PAD * 2)) / 6;
@@ -107,7 +116,7 @@ function draw(fade = 1) {
   if (showCenters) {
     // 점 → 중심 연결선
     ctx.setLineDash([3, 4]);
-    ctx.strokeStyle = 'rgba(138, 160, 184, .55)';
+    ctx.strokeStyle = c.muted + '66';
     POINTS.forEach((p, i) => {
       const c = centers[assign[i] || 0];
       if (!c) return;
@@ -124,15 +133,15 @@ function draw(fade = 1) {
     const ci = showCenters ? (assign[i] || 0) : 0;
     ctx.beginPath();
     ctx.arc(x, y, 7, 0, Math.PI * 2);
-    ctx.fillStyle = showCenters ? CLUSTER_INK[ci % CLUSTER_INK.length] : '#afbcc9';
+    ctx.fillStyle = showCenters ? CLUSTER_INK[ci % CLUSTER_INK.length] : c.muted;
     ctx.globalAlpha = showCenters && !isKept(i) ? 0.45 : 1;
     ctx.fill();
     ctx.globalAlpha = 1 * fade;
-    ctx.strokeStyle = '#fbfcfe';
+    ctx.strokeStyle = c.card;
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = '#6f7780';
+    ctx.fillStyle = c.muted;
     ctx.font = '11px ui-monospace, Consolas, monospace';
     ctx.fillText(TOKENS[i], x + 9, y - 8);
   });
@@ -188,7 +197,7 @@ function renderVectors() {
     b.className = 'vec';
     const h = state.step >= 2 ? 18 + ((i * 37) % 42) : 6;
     b.style.height = h + 'px';
-    b.style.background = state.step >= 5 && kept.has(i) ? '#8aa0b8' : '#afbcc9';
+    b.style.background = state.step >= 5 && kept.has(i) ? 'var(--accent)' : 'var(--track)';
     b.style.opacity = state.step >= 5 && !kept.has(i) ? '.35' : '1';
     return b;
   });
@@ -342,3 +351,24 @@ addEventListener('resize', resize);
 reset(4);
 resize();
 render();
+
+
+/* ── 테마 · 읽기 진행 ───────────────────────────────────────────────── */
+const themeBtn = document.getElementById('themeToggle');
+const savedTheme = document.documentElement.dataset.theme || 'light';
+themeBtn.textContent = savedTheme === 'dark' ? '라이트' : '다크';
+themeBtn.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  themeBtn.textContent = next === 'dark' ? '라이트' : '다크';
+  try { localStorage.setItem('kv-kmeans-theme', next); } catch {}
+  draw();
+});
+
+const bar = document.getElementById('readProgress');
+const onScroll = () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${h > 0 ? Math.min(scrollY / h, 1) : 0})`;
+};
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();

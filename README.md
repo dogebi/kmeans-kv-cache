@@ -13,6 +13,16 @@ X 게시물 한 편(0.3초, 1210×1210, 코드 렌더 애니메이션)을 **rea-
 
 원본 영상 파일과 프레임은 재배포하지 않았습니다. 링크와 측정값만 남겼습니다.
 
+## 스타일
+
+시각 언어는 [로컬 AI 하드웨어 가이드](https://dogebi.github.io/local-ai-hardware-guide/)에서 가져왔습니다.
+
+- 회녹색 종이 바탕 `#ebf0ed` · 잉크 `#13212a` · 청록 강조 `#0c746f` · 카드 `#f7faf8`
+- 제목은 Georgia/Batang 세리프, 본문은 system-ui, `word-break: keep-all`
+- 필 모양 내비게이션, 점선(`radial-gradient`) 패널, 8px 용량 막대, 상단 읽기 진행 막대
+- 다크 테마(`data-theme="dark"`, `localStorage` 저장)와 `prefers-reduced-motion` 대응
+- 캔버스 색은 CSS 변수에서 읽어 테마 전환 시 함께 바뀝니다
+
 ## 구조
 
 ```
