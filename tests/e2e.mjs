@@ -48,6 +48,28 @@ ok('figure svg loaded', fig.w === 1200 && fig.h === 1200, `${fig.w}x${fig.h}`);
 const svgResp = await page.request.get(new URL('assets/original-scene.svg', page.url()).href);
 ok('svg served', svgResp.status() === 200 && (await svgResp.body()).length > 5000);
 
+// 원본 움직이는 장면(video)
+const vid = await page.evaluate(async () => {
+  const v = document.querySelector('#original video');
+  if (!v) return { ok: false };
+  v.muted = true;
+  try { await v.play(); } catch {}
+  await new Promise((r) => setTimeout(r, 400));
+  return {
+    ok: true,
+    loop: v.loop, muted: v.muted, autoplay: v.autoplay, inline: v.playsInline,
+    ready: v.readyState, dur: Number(v.duration.toFixed(2)), w: v.videoWidth,
+    paused: v.paused, poster: !!v.poster,
+  };
+});
+ok('original video present', vid.ok === true);
+ok('video attributes (loop/muted/autoplay)', vid.loop && vid.muted && vid.autoplay);
+ok('video metadata', vid.ready >= 2 && Math.abs(vid.dur - 0.3) < 0.06 && vid.w === 1210, `ready=${vid.ready} dur=${vid.dur} w=${vid.w}`);
+ok('video plays', vid.paused === false);
+ok('video poster', vid.poster === true);
+const mp4 = await page.request.get(new URL('assets/tweet-original.mp4', page.url()).href);
+ok('mp4 served', mp4.status() === 200 && (await mp4.body()).length > 50000);
+
 // 재생 → 단계 진행
 await page.click('#play');
 await page.waitForTimeout(2600);

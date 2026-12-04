@@ -68,19 +68,30 @@
   <section class="original" id="original">
     <div class="stage-head">
       <div>
-        <p class="kicker" data-i18n="fig.kicker">ORIGINAL SCENE · VECTOR REMAKE</p>
-        <h2 data-i18n="fig.h2">원본 한 장면을 벡터로 다시 그렸습니다</h2>
+        <p class="kicker" data-i18n="fig.kicker">ORIGINAL × REMAKE</p>
+        <h2 data-i18n="fig.h2">원본 움직이는 장면과 벡터 재현</h2>
       </div>
-      <a class="btn" href="./assets/original-scene.svg" target="_blank" rel="noopener" data-i18n="fig.open">원본 크기로 열기</a>
+      <a class="btn" href="https://x.com/i/status/2094231029330669677" target="_blank" rel="noopener" data-i18n="fig.source">원본 게시물 열기</a>
     </div>
-    <figure class="scene">
-      <img src="./assets/original-scene.svg" alt="KV 캐시 압축 도식 — 입력 토큰, 히든 스테이트, KMeans 투영, 로짓과 ArgMax를 한 장면에 담은 도식" data-i18n-attr="alt:fig.alt" width="1200" height="1200" loading="lazy" decoding="async">
-      <figcaption>
-        <span data-i18n="fig.cap">원본 영상의 단일 장면(1210×1210)을 같은 팔레트와 배치로 다시 그린 도식입니다. SVG라 확대해도 선이 깨지지 않습니다.</span>
-        <span data-i18n="fig.size">1200 × 1200 · SVG</span>
-      </figcaption>
-    </figure>
-    <p class="note" data-i18n="fig.note">원본 파일을 그대로 옮기지 않고, rea-video가 측정한 패널 구성(y 9·38·73%)과 색(#fefffb · #afbcc9 · #848e90 · #3d4245)을 기준으로 선과 글자를 다시 그렸습니다.</p>
+    <div class="pair">
+      <figure class="scene">
+        <video src="./assets/tweet-original.mp4" poster="./assets/tweet-original-poster.webp"
+               autoplay loop muted playsinline width="1210" height="1210"
+               aria-label="원본 움직이는 장면 — KV 캐시 압축 도식 애니메이션" data-i18n-attr="aria-label:fig.altOrig"></video>
+        <figcaption>
+          <span data-i18n="fig.origCap">원본 장면 (@rainxlh, X 게시물)</span>
+          <span>1210 × 1210 · 0.3s loop</span>
+        </figcaption>
+      </figure>
+      <figure class="scene">
+        <img src="./assets/original-scene.svg" alt="KV 캐시 압축 도식 — 입력 토큰, 히든 스테이트, KMeans 투영, 로짓과 ArgMax를 한 장면에 담은 도식" data-i18n-attr="alt:fig.alt" width="1200" height="1200" loading="lazy" decoding="async">
+        <figcaption>
+          <span data-i18n="fig.cap">같은 장면을 벡터로 다시 그린 도해 — 확대해도 선이 깨지지 않습니다.</span>
+          <span data-i18n="fig.size">1200 × 1200 · SVG</span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="note" data-i18n="fig.note">왼쪽은 X 게시물의 원본 애니메이션(무음·0.3초 루프)이고, 오른쪽은 rea-video가 측정한 패널 구성(y 9·38·73%)과 색을 기준으로 다시 그린 벡터 도해입니다.</p>
   </section>
 
   <section class="stage" id="stage" aria-label="KV 캐시 압축 시연" data-i18n-attr="aria-label:a11y.stage">

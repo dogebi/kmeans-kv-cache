@@ -131,7 +131,9 @@ output { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color:
 .note { margin-top: 20px; font-size: 13px; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 14px; max-width: 73ch; }
 
 /* 원본 장면 재현 */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .scene { margin: 0; }
+.scene video { display: block; width: 100%; height: auto; background: #fefffb; border: 1px solid var(--rule); border-radius: var(--radius); }
 .scene img { display: block; width: 100%; height: auto; background: #fefffb; border: 1px solid var(--rule); border-radius: var(--radius); }
 .scene figcaption { display: flex; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--muted); }
 .scene figcaption span:last-child { font-family: ui-monospace, Consolas, monospace; color: var(--accent); }
@@ -155,6 +157,7 @@ tbody th { width: 26%; color: var(--muted); font-weight: 500; }
 @keyframes section-rise { from { opacity: .15; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 800px) {
+  .pair { grid-template-columns: 1fr; }
   .hero { grid-template-columns: 1fr; padding-top: 24px; gap: 40px; }
   h1 { max-width: 12ch; }
   .panel::before { height: 40px; }
