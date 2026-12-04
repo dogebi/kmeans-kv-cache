@@ -63,7 +63,6 @@ window.KV_I18N = {
     'notes.n4': '<b>스타일</b> — 이 페이지의 시각 언어는 <a href="https://dogebi.github.io/local-ai-hardware-guide/">로컬 AI 하드웨어 가이드</a>의 회녹색 종이 바탕·청록 강조·세리프 제목 체계를 따랐습니다.',
     'notes.n5': '<b>원본 그대로 옮기지 않은 것</b> — 원본 영상 파일과 캡처 이미지는 재배포하지 않았습니다. 링크와 측정값만 남겼습니다.',
     'foot.src': '원본: <a href="https://x.com/i/status/2094231029330669677" target="_blank" rel="noopener">X 게시물</a> (@rainxlh) · 도식 출처 표기: join.DailyDoseofDS.com',
-    'foot.meta': '분석: rea-video <code>decompose --no-vlm</code> · 재구성: HTML + Canvas · 스타일: local-ai-hardware-guide',
     'steps.label1': '토큰으로 쪼개기', 'steps.label2': '토큰별 벡터', 'steps.label3': '2차원 투영',
     'steps.label4': '클러스터링', 'steps.label5': '대표만 남기기', 'steps.label6': '다음 토큰 고르기'
   },
@@ -126,7 +125,6 @@ window.KV_I18N = {
     'notes.n4': '<b>Style</b> — the visual language follows the <a href="https://dogebi.github.io/local-ai-hardware-guide/">local AI hardware guide</a>: sage paper, teal accent, serif headlines.',
     'notes.n5': '<b>Not copied</b> — the original video and frames are not redistributed here; only the link and the measurements.',
     'foot.src': 'Source: <a href="https://x.com/i/status/2094231029330669677" target="_blank" rel="noopener">X post</a> (@rainxlh) · diagram credit: join.DailyDoseofDS.com',
-    'foot.meta': 'Analysis: rea-video <code>decompose --no-vlm</code> · Rebuild: HTML + Canvas · Style: local-ai-hardware-guide',
     'steps.label1': 'split into tokens', 'steps.label2': 'vectors per token', 'steps.label3': '2D projection',
     'steps.label4': 'clustering', 'steps.label5': 'keep representatives', 'steps.label6': 'pick next token'
   },
@@ -189,7 +187,6 @@ window.KV_I18N = {
     'notes.n4': '<b>风格</b> — 视觉语言取自<a href="https://dogebi.github.io/local-ai-hardware-guide/">本地 AI 硬件指南</a>：灰绿纸面、青色强调、衬线标题。',
     'notes.n5': '<b>没有照搬的部分</b> — 原片视频与截图没有重新分发，只保留链接和测量值。',
     'foot.src': '来源：<a href="https://x.com/i/status/2094231029330669677" target="_blank" rel="noopener">X 帖子</a>（@rainxlh） · 图示出处：join.DailyDoseofDS.com',
-    'foot.meta': '分析：rea-video <code>decompose --no-vlm</code> · 复刻：HTML + Canvas · 风格：local-ai-hardware-guide',
     'steps.label1': '切成 token', 'steps.label2': '每个 token 的向量', 'steps.label3': '二维投影',
     'steps.label4': '聚类', 'steps.label5': '只留代表', 'steps.label6': '选下一个 token'
   },
@@ -252,7 +249,6 @@ window.KV_I18N = {
     'notes.n4': '<b>スタイル</b> — 視覚言語は<a href="https://dogebi.github.io/local-ai-hardware-guide/">ローカル AI ハードウェアガイド</a>（セージ色の紙面・ティールの強調・セリフ見出し）に合わせました。',
     'notes.n5': '<b>再配布しないもの</b> — 元の動画とキャプチャ画像は再配布せず、リンクと測定値だけを残しています。',
     'foot.src': '出典: <a href="https://x.com/i/status/2094231029330669677" target="_blank" rel="noopener">X の投稿</a>（@rainxlh）· 図のクレジット: join.DailyDoseofDS.com',
-    'foot.meta': '解析: rea-video <code>decompose --no-vlm</code> · 再構築: HTML + Canvas · スタイル: local-ai-hardware-guide',
     'steps.label1': 'トークンに分割', 'steps.label2': 'トークンごとのベクトル', 'steps.label3': '2 次元投影',
     'steps.label4': 'クラスタリング', 'steps.label5': '代表だけ残す', 'steps.label6': '次のトークンを選ぶ'
   }
