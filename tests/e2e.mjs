@@ -45,6 +45,16 @@ const fig = await page.evaluate(() => {
   return { w: i.naturalWidth, h: i.naturalHeight };
 });
 ok('figure svg loaded', fig.w === 1200 && fig.h === 1200, `${fig.w}x${fig.h}`);
+// 애니메이션 여부: 같은 영역을 시간차로 캡처해 다른지 확인
+const animBox = await page.locator('#original img').boundingBox();
+const frames = new Set();
+for (let i = 0; i < 3; i++) {
+  const shot = await page.screenshot({ clip: animBox });
+  frames.add(shot.length + ':' + require('crypto').createHash('md5').update(shot).digest('hex'));
+  await page.waitForTimeout(700);
+}
+ok('svg is animated', frames.size >= 2, `${frames.size} distinct frames`);
+
 const svgResp = await page.request.get(new URL('assets/original-scene.svg', page.url()).href);
 ok('svg served', svgResp.status() === 200 && (await svgResp.body()).length > 5000);
 
