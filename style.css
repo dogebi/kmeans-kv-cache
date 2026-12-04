@@ -130,6 +130,12 @@ output { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color:
 .cards p { margin: 0; font-size: 14px; color: var(--muted); }
 .note { margin-top: 20px; font-size: 13px; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 14px; max-width: 73ch; }
 
+/* 원본 장면 재현 */
+.scene { margin: 0; }
+.scene img { display: block; width: 100%; height: auto; background: #fefffb; border: 1px solid var(--rule); border-radius: var(--radius); }
+.scene figcaption { display: flex; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.scene figcaption span:last-child { font-family: ui-monospace, Consolas, monospace; color: var(--accent); }
+
 /* 표 */
 .spec-lead { color: var(--muted); margin: 0 0 20px; max-width: 73ch; }
 .table-wrap { overflow: auto; border-top: 1px solid var(--rule); }

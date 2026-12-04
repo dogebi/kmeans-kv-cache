@@ -34,6 +34,20 @@ const canvasPainted = await page.evaluate(() => {
 });
 ok('canvas painted', canvasPainted > 3, `${canvasPainted} colors`);
 
+// 원본 장면 도해(SVG)
+await page.locator('#original img').scrollIntoViewIfNeeded();
+await page.waitForFunction(() => {
+  const i = document.querySelector('#original img');
+  return i && i.complete && i.naturalWidth > 0;
+}, null, { timeout: 15000 });
+const fig = await page.evaluate(() => {
+  const i = document.querySelector('#original img');
+  return { w: i.naturalWidth, h: i.naturalHeight };
+});
+ok('figure svg loaded', fig.w === 1200 && fig.h === 1200, `${fig.w}x${fig.h}`);
+const svgResp = await page.request.get(new URL('assets/original-scene.svg', page.url()).href);
+ok('svg served', svgResp.status() === 200 && (await svgResp.body()).length > 5000);
+
 // 재생 → 단계 진행
 await page.click('#play');
 await page.waitForTimeout(2600);
