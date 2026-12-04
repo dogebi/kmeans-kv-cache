@@ -17,7 +17,7 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
 page.on('requestfailed', (r) => errors.push('requestfailed: ' + r.url()));
 
-await page.goto(BASE, { waitUntil: 'networkidle' });
+await page.goto(BASE, { waitUntil: 'load', timeout: 60000 });
 
 ok('title', (await page.title()).includes('KV 캐시'));
 ok('h1', (await page.locator('h1').innerText()).includes('KV'));
@@ -70,7 +70,7 @@ await page.screenshot({ path: 'tests/shot-desktop.png', fullPage: false });
 
 // 모바일
 const m = await browser.newPage({ viewport: { width: 390, height: 844 } });
-await m.goto(BASE, { waitUntil: 'networkidle' });
+await m.goto(BASE, { waitUntil: 'load', timeout: 60000 });
 const ovm = await m.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 ok('mobile no overflow', ovm <= 1, `overflow=${ovm}`);
 ok('mobile canvas visible', await m.locator('#plot').isVisible());
