@@ -1,0 +1,40 @@
+# KMeans × KV cache — 인터랙티브 재현
+
+X 게시물 한 편(0.3초, 1210×1210, 코드 렌더 애니메이션)을 **rea-video로 분석해 HTML로 다시 만든** 페이지입니다.
+
+- 공개: https://dogebi.github.io/kmeans-kv-cache/
+- 원본: https://x.com/i/status/2094231029330669677 (@rainxlh) · 도식 출처 표기 `join.DailyDoseofDS.com`
+
+## 무엇을 했나
+
+1. **분석** — `rea-video probe` + `rea-video decompose --no-vlm --no-packaging` 으로 한 장면(0.3초)을 분해. 판정: `code / template render 100%`(신뢰도 94%), 무음, 자막 없음, 조각 294개, 정지 카메라. 색은 바탕 `#fefffb`·글로우 `#ced3d8`·그려진 선 `#afbcc9 #848e90 #3d4245`. OCR로 읽힌 문구는 `KV Caching in LLMs · Input · Hidden states · Projection · clustering · Logits over vocabulary · ArgMax`.
+2. **재구성** — 같은 흐름(토큰 → 히든 스테이트 → 투영 → KMeans → KV 캐시 → 로짓/ArgMax)을 **조작 가능한 페이지**로 다시 씀. 원본은 결과만 보여주지만 클러스터링은 반복이 핵심이라, k 슬라이더(2~6)와 단계 버튼으로 직접 돌려보게 만들었습니다.
+3. **색·형식 유지** — 밝은 바탕과 회청색 팔레트, 정사각형에 가까운 한 장면 구성을 그대로 따랐습니다.
+
+원본 영상 파일과 프레임은 재배포하지 않았습니다. 링크와 측정값만 남겼습니다.
+
+## 구조
+
+```
+index.html      본문·시연 마크업
+style.css       원본 측정 팔레트 기반 스타일
+js/app.js       단계 진행, KMeans(2D), 캔버스 렌더
+analysis/       rea-video 산출물 (report.md, breakdown.json)
+tests/e2e.mjs   Playwright 검증
+```
+
+## 실행
+
+```bash
+python -m http.server 8250            # http://127.0.0.1:8250/
+NODE_PATH="$(npm root -g)" node tests/e2e.mjs
+```
+
+## 검증
+
+`tests/e2e.mjs`는 제목·h1, 토큰 12개, 단계 6개, 캔버스 실제 렌더(색 19종), 재생으로 단계 진행, 캐시 `12 → 4`, k 변경 시 `12 → 2`, ArgMax 표시, 출처 링크, 가로 넘침 없음(1280·390), 콘솔 오류 없음 — 로컬 16/16, 배포 URL에서도 동일하게 통과합니다.
+
+## 한계
+
+- 레이아웃은 원본 픽셀을 재현한 것이 아니라, 분석에서 얻은 구조·색·용어를 따라 다시 디자인한 것입니다.
+- 수치는 이해용 축소 모형입니다. 실제 모델의 투영 차원·클러스터 수·정확도 손실과는 다릅니다.
